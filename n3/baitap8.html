@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=egde">
+        <link rel="stylesheet" href="baitap.css">
+        <title>KAIWA</title>
+    </head>
+    <body>
+        <div class="title"><h1>Bài Tập 9-10</h1></div>
+
+        <div class="frame-box">
+            <div class="box" id="box">
+            
+            </div>
+        </div>
+        <div class="box-button">
+            <div class="back bt">Back</div>
+            <div class="next bt">Next</div>
+        </div>
+        <div class="home">
+            <button class="bt-home">Home</button>
+            <button class="bt-reload">Reload</button>
+        </div>
+
+
+        <script>
+
+            const lesson3 = [
+                // 1課 文の組み立て－1 引用 (Câu 1 - 10)
+                {
+                    cauhoi: "今度の旅行について ＿＿ ＿＿ ★ ＿＿ お返事をください。",
+                    a: "計画で",
+                    b: "このような",
+                    c: "どうか",
+                    d: "いいか",
+                    dapan_d: "いいか<br> このような 計画で いいか どうか"
+                },
+                {
+                    cauhoi: "危ないから ＿＿ ＿＿ ★ ＿＿ 子どもたちに注意した。",
+                    a: "並んで",
+                    b: "横に",
+                    c: "ように",
+                    d: "歩かない",
+                    dapan_d: "歩かない<br> 横に 並んで 歩かない ように"
+                },
+                {
+                    cauhoi: "どうすれば入りたい ＿＿ ＿＿ ★ ＿＿ 聞いてみたい。",
+                    a: "会社に",
+                    b: "先輩に",
+                    c: "入れる",
+                    d: "か",
+                    dapan_d: "か<br> 会社に 入れる か 先輩に"
+                },
+                {
+                    cauhoi: "今年こそ ＿＿ ＿＿ ★ ＿＿ と思う。",
+                    a: "行きたかった",
+                    b: "行こう",
+                    c: "ヨーロッパに",
+                    d: "前から",
+                    dapan_d: "ヨーロッパに<br> 前から 行きたかった ヨーロッパに 行こう"
+                },
+                {
+                    cauhoi: "リンさんは、自分がアルバイトで ＿＿ ＿＿ ★ ＿＿ と言った。",
+                    a: "食べに",
+                    b: "働いている",
+                    c: "来てほしい",
+                    d: "店に",
+                    dapan_d: "食べに<br> 働いている 店に 食べに 来てほしい"
+                },
+                {
+                    cauhoi: "先生に授業中は ＿＿ ＿＿ ★ ＿＿ どうしても寝てしまう。",
+                    a: "と",
+                    b: "言われても",
+                    c: "寝るな",
+                    d: "つまらないと",
+                    dapan_d: "言われても<br> 寝るな と 言われても つまらないと"
+                },
+                {
+                    cauhoi: "山田さんに ＿＿ ＿＿ ★ ＿＿ と聞かれた。",
+                    a: "ほしいの",
+                    b: "どれか",
+                    c: "いちばん",
+                    d: "は",
+                    dapan_d: "どれか<br> いちばん ほしいの は どれか"
+                },
+                {
+                    cauhoi: "どうして ＿＿ ＿＿ ★ ＿＿ やり方を間違えていたからだ。",
+                    a: "というと",
+                    b: "ように",
+                    c: "言われたか",
+                    d: "やり直す",
+                    dapan_d: "言われたか<br> やり直す ように 言われたか というと"
+                },
+                {
+                    cauhoi: "店長に ＿＿ ＿＿ ★ ＿＿ と言われた。",
+                    a: "言え",
+                    b: "そう",
+                    c: "休みたい",
+                    d: "なら",
+                    dapan_d: "そう<br> 休みたい なら そう 言え"
+                },
+                {
+                    cauhoi: "いつごろからこの言葉が ＿＿ ＿＿ ★ ＿＿ 調べてみた。",
+                    a: "なった",
+                    b: "使われる",
+                    c: "か",
+                    d: "ように",
+                    dapan_d: "なった<br> 使われる ように なった か"
+                },
+
+                // 2課 文の組み立て－2 名詞の説明 (Câu 11 - 20)
+                {
+                    cauhoi: "海岸を歩いていたら、どこからか ＿＿ ＿＿ ★ ＿＿ きた。",
+                    a: "魚が",
+                    b: "いい匂いが",
+                    c: "焼ける",
+                    d: "して",
+                    dapan_d: "いい匂いが<br> 魚が 焼ける いい匂いが して"
+                },
+                {
+                    cauhoi: "読む ＿＿ ＿＿ ★ ＿＿ 多くはない。",
+                    a: "本は",
+                    b: "感動する",
+                    c: "たびに",
+                    d: "あまり",
+                    dapan_d: "本は<br> たびに 感動する 本は あまり"
+                },
+                {
+                    cauhoi: "ここに ＿＿ ＿＿ ★ ＿＿ 紹介されている。",
+                    a: "若い",
+                    b: "作品が",
+                    c: "よる",
+                    d: "デザイナーたちに",
+                    dapan_d: "よる<br> 若い デザイナーたちに よる 作品が"
+                },
+                {
+                    cauhoi: "きのう ＿＿ ＿＿ ★ ＿＿ 目が見えないみたいだ。",
+                    a: "子ねこは",
+                    b: "生まれた",
+                    c: "まだ",
+                    d: "ばかりの",
+                    dapan_d: "子ねこは<br> 生まれた ばかりの 子ねこは まだ"
+                },
+                {
+                    cauhoi: "わたしは ＿＿ ＿＿ ★ ＿＿ 残念だ。",
+                    a: "あの人と",
+                    b: "約束を",
+                    c: "守れなくて",
+                    d: "の",
+                    dapan_d: "約束を<br> あの人と の 約束を 守れなくて"
+                },
+                {
+                    cauhoi: "山田先生に ＿＿ ＿＿ ★ ＿＿ 変わりません。",
+                    a: "今も",
+                    b: "気持ちは",
+                    c: "感謝の",
+                    d: "対する",
+                    dapan_d: "感謝の<br> 対する 感謝の 気持ちは 今も"
+                },
+                {
+                    cauhoi: "2回目の ＿＿ ＿＿ ★ ＿＿ 出た。",
+                    a: "結果が",
+                    b: "実験では",
+                    c: "思った",
+                    d: "とおりの",
+                    dapan_d: "とおりの<br> 実験では 思った とおりの 結果が"
+                },
+                {
+                    cauhoi: "どこで ＿＿ ＿＿ ★ ＿＿ 話が面白かった。",
+                    a: "について",
+                    b: "知り合ったか",
+                    c: "二人が",
+                    d: "の",
+                    dapan_d: "について<br> 二人が 知り合ったか について の"
+                },
+                {
+                    cauhoi: "この町には、 ＿＿ ＿＿ ★ ＿＿ 通りがある。",
+                    a: "家々が",
+                    b: "ままの",
+                    c: "昔の",
+                    d: "残っている",
+                    dapan_d: "ままの<br> 昔の ままの 家々が 残っている"
+                },
+                {
+                    cauhoi: "今日の午前中に ＿＿ ＿＿ ★ ＿＿ まだ着いていない。",
+                    a: "荷物が",
+                    b: "はずの",
+                    c: "友だちから",
+                    d: "届く",
+                    dapan_d: "はずの<br> 友だちから 届く はずの 荷物が"
+                }
+            ];
+                    
+
+            let a = lesson3.length;
+            console.log(a); // 5
+            
+            let html = "";
+
+            //ramdom
+            for (let i = lesson3.length - 1; i > 0; i--) {
+                let j = Math.floor(Math.random() * (i + 1));
+                [lesson3[i], lesson3[j]] = [lesson3[j], lesson3[i]];
+            }
+
+
+
+            for (let i = 1; i <= a; i++) {
+
+                    // Lấy 4 đáp án và random thứ tự
+                let dapan = [
+                    lesson3[i-1].a,
+                    lesson3[i-1].b,
+                    lesson3[i-1].c,
+                    lesson3[i-1].d
+                ];
+                dapan.sort(() => Math.random() - 0.5);
+
+
+                html += `
+                    <div class="box-cauhoi${i} box-cauhoi">
+                        <div class="cauhoi">
+                            ${lesson3[i-1].cauhoi}
+                        </div>
+                        <div class="dapan">
+                            <div class="dapan-up huong">
+                                <div class="a item">
+                                    ${dapan[0]}
+                                </div>
+                                <div class="b item">
+                                    ${dapan[1]}
+                                </div>
+                            </div>
+                            <div class="dapan-down huong">
+                                <div class="c item">
+                                    ${dapan[2]}
+                                </div>
+                                <div class="d item">
+                                    ${dapan[3]}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="dapan-d">
+                            <div class="action${i} action"></div>
+                            <div class="action-dapan-d${i} action-dapan-d">${lesson3[i-1].dapan_d}</div>
+                        </div>
+                    </div>
+                `;
+            }
+            document.getElementById("box").innerHTML = html;
+
+
+
+
+            //sắp xếp lại các card item theo chiều ngang
+            const box_cauhoi = document.querySelectorAll(".box-cauhoi");
+
+            box_cauhoi.forEach((el,index)=>{
+                el.style.transform = `translateX(${index * 100}%)`;
+            })
+
+
+            // next 
+            let i_next = 0;
+            const next = document.querySelector(".next")
+            const back = document.querySelector(".back")
+
+            back.addEventListener("click", function(){
+                i_next = i_next - 1;
+                if (i_next < 0){
+                    i_next = (a-1);
+                }
+                document.querySelector(".box").style.transform = `translateX(${i_next*(-100)}%)`
+                reset_dapan_d();
+            })
+            next.addEventListener("click", function(){
+                i_next = i_next + 1;
+                if (i_next > (a-1)){
+                    i_next = 0;
+                }
+                document.querySelector(".box").style.transform = `translateX(${i_next*(-100)}%)`
+                reset_dapan_d();
+            })
+
+            //check đáp án
+
+            for (let i = 1; i <= a; i++){
+                document.querySelector(`.action${i}`).addEventListener("click", function(){
+                    document.querySelector(`.action${i}`).style.zIndex = "-1";
+                })
+                document.querySelector(`.action-dapan-d${i}`).addEventListener("click", function(){
+                    document.querySelector(`.action${i}`).style.zIndex = "4";
+                })
+            }
+
+                
+            
+            function reset_dapan_d(){
+                for (let i = 1; i <= a; i++){
+                        document.querySelector(`.action${i}`).style.zIndex = "3";
+                }
+            }
+
+
+            //quay về home
+            const home = document.querySelector(".bt-home")
+
+            home.addEventListener("click", function(){
+                window.location.href = "../home_n3.html";
+            })
+
+            // nút reload
+            document.querySelector(".bt-reload").addEventListener("click", function () {
+                location.reload();
+            });
+            
+        </script>
+    </body>
+</html>
