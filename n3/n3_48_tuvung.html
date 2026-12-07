@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=egde">
+        <link rel="stylesheet" href="../style.css">
+        <title>KAIWA</title>
+        <style>
+            .voca {
+                font-size: 30px !important;
+                font-weight: 600 !important;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="title"><h1>Từ Vựng Đề N3 2015</h1></div>
+        <div class="container">
+            <div class="box">
+                <div class="card" id="card">
+
+                </div>
+            </div>
+        </div>
+        <div class="box-button">
+            <div class="back bt">Back</div>
+            <div class="next bt">Next</div>
+        </div>
+        <div class="home">
+            <button class="bt-home">Home</button>
+            <button class="bt-reload">Reload</button>
+        </div>
+        <script>
+            // tạo thẻ 
+            
+
+            const lesson3 = [
+                
+        
+                { voca: "懐かしい", tv: "なつかしい(Hoài) Nhớ nhung, hoài niệm"},
+                { voca: "想像", tv: "そうぞう(tưởng tượng) Tưởng tượng"},
+                { voca: "首", tv: "くび(thủ) cái cổ"},
+                { voca: "腰", tv: "こし(Yêu) eo, thắt lưng, hông"},
+                { voca: "肩", tv: "かた(kiên) bờ vai"},
+                { voca: "喉", tv: "のど(hầu) cổ họng"},
+                { voca: "経営学", tv: "けいえいがく(Kinh doanh học) Ngành quản trị kinh doanh"},
+                { voca: "干す", tv: "ほす(can) phơi khô"},
+                { voca: "渡す", tv: "わたす(độ) Đưa, trao cho ai đó"},
+                { voca: "伸ばす", tv: "のばす(thân) Duỗi ra, kéo dài ra"},
+                { voca: "戻す", tv: "もどす(lệ) Trả lại, hoàn lại"},
+                { voca: "正解", tv: "せいかい(chỉnh giải) Đáp án đúng"},
+                { voca: "投げる", tv: "なげる(đầu) Ném"},
+                { voca: "面接", tv: "めんせつ(diệp tiếp) phỏng vấn"},
+                { voca: "発表", tv: "はっぴょう(phát biểu) phát biểu"},
+                { voca: "時差", tv: "じさ(thời sai) chênh lệch múi giờ"},
+                { voca: "前後", tv: "ぜんご(tiền hậu) sắp xĩ (10 người)"},
+                { voca: "捨てる", tv: "すてる(Xả) vứt bỏ"},
+                { voca: "加える", tv: "くわえる(gia) thêm vào"},
+                { voca: "しっかり", tv: "chắc chắn"},
+                { voca: "顔", tv: "かお(Nhan) khuôn mặt"},
+                { voca: "区別", tv: "くべつ(khu biệt) phân biệt, phân loại"},
+                { voca: "サービス", tv: "Dịch vụ"},
+                { voca: "手段", tv: "しゅだん(thủ đoạn) phương pháp, giải pháp"},
+                { voca: "恥ずかしい", tv: "はずかしい(sỉ) xấu hỗ"},
+                { voca: "くたびれた", tv: "mệt rã rời, mệt lử"},
+                { voca: "困る", tv: "こまる(khốn) rắc rối, khó khăn"},
+                { voca: "朝食", tv: "ちょうしょく(triều thực) bữa ăn sáng"},
+                { voca: "昼食", tv: "ちゅうしょく(Trú thực) bữa ăn trưa"},
+                { voca: "夕食", tv: "ゆうしょく(tịch thực) Bữa tối"},
+                { voca: "分類", tv: "ぶんるい(phân loại) phân loại"},
+                { voca: "箱", tv: "はこ(Tương) cái hộp"},
+                { voca: "関心", tv: "かんしん(quan tâm) sự quan tâm, hứng thú"},
+                { voca: "リサイクル", tv: "tái chế"},   
+                { voca: "勤める", tv: "つとめる(cần) làm việc tại"},
+                { voca: "規則", tv: "きそく(Quy tắc) quy định"},
+                { voca: "結ぶ", tv: "むすぶ(kết) buộc, kết nối"},
+                { voca: "組む", tv: "くむ(tổ) lập, ghép, hợp tác"},
+                { voca: "文句", tv: "もんく(văn cú) Lời phàn nàn, than phiền"},
+                { voca: "命令", tv: "めいれい(mệnh lệnh) Mệnh lệnh, ra lệnh"},
+                { voca: "僕", tv: "ぼく(bộc) tớ, mình"},
+                { voca: "代表的", tv: "だいひょうてき(đại biểu đích) Tiêu biểu, điển hình"},
+                { voca: "実用的", tv: "じつようてき(thực dụng đích) thiết thực, hữu dụng"},
+                { voca: "効果的", tv: "こうかてき(hiệu quả đích) có hiệu quả"},
+                { voca: "積極的", tv: "せっきょくてき(tích cực đích) tích cực, chủ động"},
+                { voca: "栄養", tv: "えいよう(vinh dưỡng) dinh dưỡng"},
+                { voca: "影響", tv: "えいきょう(ảnh hưởng) sự ảnh hưởng, tác động"},
+                { voca: "食欲", tv: "しょくよく(thực dục) cảm giác thèm ăn"},
+                { voca: "割合", tv: "わりあい(cát hợp) tỷ lệ, tỉ trọng, phần trăm"},
+                { voca: "平均", tv: "へいきん(bình quân) bình quân, trung bình"},
+                { voca: "数字", tv: "すうじ(số tự) con số, chữ số"},
+                { voca: "捕まえた", tv: "つかまえた(bổ) bắt được"},
+                { voca: "記録", tv: "きろく(ký lục) ghi chép lại"},
+                { voca: "観光", tv: "かんこう(quan quang) tham quan"},
+                { voca: "見学", tv: "けんがく(kiến học) Đi tham quan học tập, kiến tập"},
+                { voca: "見物", tv: "けんぶつ(kiến vật) Đi xem, ngắm, xem cho biết"},
+                { voca: "観察", tv: "かんさつ(quan sát) Quan sát kỹ để nghiên cứu, ghi nhận đặc điểm."},
+                { voca: "黙る", tv: "だまる(mặc) im lặng, không nói gì"},
+                { voca: "次第に", tv: "しだいに(thứ đệ) dần dần, từ từ"},
+                { voca: "どんどん", tv: "liên tục, không ngừng, càng lúc càng"},
+                { voca: "すべて", tv: "Toàn bộ, tất cả"},
+                // { voca: "", tv: ""},
+                // { voca: "", tv: ""},
+                // { voca: "", tv: ""},
+                // { voca: "", tv: ""},
+                // { voca: "", tv: ""},
+                // { voca: "", tv: ""},
+                // { voca: "", tv: ""},
+                // { voca: "", tv: ""},
+                // { voca: "", tv: ""},
+                // { voca: "", tv: ""},
+                // { voca: "", tv: ""},
+                
+
+
+
+
+
+
+
+
+
+
+
+            ];
+
+            let a = lesson3.length;
+            console.log(a); // 5
+
+            let html = "";
+
+            for (let i = lesson3.length - 1; i > 0; i--) {
+                let j = Math.floor(Math.random() * (i + 1));
+                [lesson3[i], lesson3[j]] = [lesson3[j], lesson3[i]];
+            }
+
+
+            for (let i = 1; i <= a; i++) {
+                html += `
+                    <div class="voca${i} voca">${lesson3[i-1].voca}</div>
+                    <div class="tv${i} tv">${lesson3[i-1].tv}</div>
+                `;
+            }
+            document.getElementById("card").innerHTML = html;
+
+            //sắp xếp lại các card item theo chiều ngang
+            const vocacard = document.querySelectorAll(".voca");
+            const tvcard   = document.querySelectorAll(".tv")
+
+            tvcard.forEach((el,index)=>{
+                el.style.transform = `translateX(${index * 100}%)`;
+            })
+
+            vocacard.forEach((el, index) => {
+                
+                el.style.transform = `translateX(${index * 100}%)`;
+                
+            });
+            
+            // lật flash card
+            const voca_card = [];
+            const tv_card = [];
+            
+            for (let i=1; i<(a+1); i++){
+                voca_card[i] = document.querySelector(`.voca${i}`);
+                tv_card[i] = document.querySelector(`.tv${i}`);
+
+                voca_card[i].addEventListener("click", function(){
+                    tv_card[i].style.zIndex = "6";
+                })
+                tv_card[i].addEventListener("click", function(){
+                    tv_card[i].style.zIndex = "4";
+                })
+            }
+
+            // function tự động lật card
+            function latcard(){
+                for (let i=1; i<(a+1); i++){
+                    tv_card[i].style.zIndex = "4"; 
+                }
+            }
+
+
+            // next 
+            let i_next = 0;
+            const next = document.querySelector(".next")
+            const back = document.querySelector(".back")
+
+            back.addEventListener("click", function(){
+                i_next = i_next - 1;
+                if (i_next < 0){
+                    i_next = (a-1);
+                }
+                document.querySelector(".card").style.transform = `translateX(${i_next*(-100)}%)`
+                latcard();
+            })
+            next.addEventListener("click", function(){
+                i_next = i_next + 1;
+                if (i_next > (a-1)){
+                    i_next = 0;
+                }
+                document.querySelector(".card").style.transform = `translateX(${i_next*(-100)}%)`
+                latcard();
+            })
+
+
+
+            // console.log(voca_card);
+            // console.log(tv_card);
+
+
+            //quay về home
+            const home = document.querySelector(".bt-home")
+
+            home.addEventListener("click", function(){
+                window.location.href = "../home_n3.html";
+            })
+            // nút reload
+            document.querySelector(".bt-reload").addEventListener("click", function () {
+                location.reload();
+            });
+
+        </script>
+    </body>
+</html>
