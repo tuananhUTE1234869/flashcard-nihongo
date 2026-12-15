@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="IE=egde">
+        <link rel="stylesheet" href="style.css">
+        <title>KAIWA</title>
+        <style>
+            .voca {
+                font-size: 100px !important;
+                font-weight: 600 !important;
+            }
+            .tv {
+                font-size: 100px !important;
+            }
+            .box-chose {
+                display: flex;
+                box-sizing: border-box;
+                padding: 0 3%;
+                width: 100%;
+                height: 50px;
+                /* background-color: aqua; */
+                justify-content: space-between;
+            }
+            .op {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 15%;
+                height: 100%;
+                background-color: black;
+                font-weight: 800;
+                border-radius: 10px;
+                color: greenyellow;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="title"><h1>HIRAGANA</h1></div>
+        <div class="container">
+            <div class="box">
+                <div class="card" id="card">
+
+                </div>
+            </div>
+        </div>
+        <div class="box-button">
+            <div class="back bt">Back</div>
+            <div class="next bt">Next</div>
+        </div>
+        <div class="home">
+            <button class="bt-home">Home</button>
+            <button class="bt-reload">Reload</button>
+        </div>
+        <div class="box-chose">
+            <div class="op1 op">
+                10
+            </div>
+            <div class="op2 op">
+                20
+            </div>
+            <div class="op3 op">
+                30
+            </div>
+            <div class="op4 op">
+                38
+            </div>
+            <div class="op5 op">
+                ALL
+            </div>
+        </div>
+        <script>
+// tạo thẻ
+            const lesson33 = [
+                // Hàng A (あ)
+                { voca: "あ", tv: "a" },
+                { voca: "い", tv: "i" },
+                { voca: "う", tv: "u" },
+                { voca: "え", tv: "e" },
+                { voca: "お", tv: "o" },
+
+                // Hàng K (か)
+                { voca: "か", tv: "ka" },
+                { voca: "き", tv: "ki" },
+                { voca: "く", tv: "ku" },
+                { voca: "け", tv: "ke" },
+                { voca: "こ", tv: "ko" },
+
+                // Hàng S (さ)
+                { voca: "さ", tv: "sa" },
+                { voca: "し", tv: "shi" },
+                { voca: "す", tv: "su" },
+                { voca: "せ", tv: "se" },
+                { voca: "そ", tv: "so" },
+
+                // Hàng T (た)
+                { voca: "た", tv: "ta" },
+                { voca: "ち", tv: "chi" },
+                { voca: "つ", tv: "tsu" },
+                { voca: "て", tv: "te" },
+                { voca: "と", tv: "to" },
+
+                // Hàng N (な)
+                { voca: "な", tv: "na" },
+                { voca: "に", tv: "ni" },
+                { voca: "ぬ", tv: "nu" },
+                { voca: "ね", tv: "ne" },
+                { voca: "の", tv: "no" },
+
+                // Hàng H (は)
+                { voca: "は", tv: "ha" },
+                { voca: "ひ", tv: "hi" },
+                { voca: "ふ", tv: "fu" },
+                { voca: "へ", tv: "he" },
+                { voca: "ほ", tv: "ho" },
+
+                // Hàng M (ま)
+                { voca: "ま", tv: "ma" },
+                { voca: "み", tv: "mi" },
+                { voca: "む", tv: "mu" },
+                { voca: "め", tv: "me" },
+                { voca: "も", tv: "mo" },
+
+                // Hàng Y (や)
+                { voca: "や", tv: "ya" },
+                { voca: "ゆ", tv: "yu" },
+                { voca: "よ", tv: "yo" },
+
+                // Hàng R (ら)
+                { voca: "ら", tv: "ra" },
+                { voca: "り", tv: "ri" },
+                { voca: "る", tv: "ru" },
+                { voca: "れ", tv: "re" },
+                { voca: "ろ", tv: "ro" },
+
+                // Hàng W (わ) & N (ん)
+                { voca: "わ", tv: "wa" },
+                { voca: "を", tv: "wo" },
+                { voca: "ん", tv: "n" }
+            ];
+            // chọn op 
+            const ops = document.querySelectorAll(".op");
+            const danhSachGiaTri = [10, 20, 30, 38, 46];
+            let currentIndex = 0;
+            let pt = 46;
+
+            // 1. Mặc định khi vừa mở web, cho ops[4] có viền đỏ (nếu ops[4] tồn tại)
+            if (ops[4]) {
+            ops[4].style.border = "2px solid red";
+            }
+
+            ops.forEach((op, vitri) => {
+                op.addEventListener("click", function () {
+                    // 1. Xóa viền của tất cả các thẻ
+                    ops.forEach((item) => {
+                    item.style.border = "none"; // Hoặc về màu viền mặc định ban đầu của bạn
+                    });
+
+                    // 2. Thêm viền đỏ cho chính thẻ vừa click
+                    this.style.border = "2px solid red";
+
+                   // 3. Cập nhật giá trị mới cho biến pt theo vị trí index
+                    pt = danhSachGiaTri[vitri];
+                    
+                    console.log("Giá trị pt hiện tại là:", pt); // Kiểm tra thử
+                    lesson3 = lesson33.slice(0, pt);
+                    currentIndex = 0;
+                    tao_html();
+                    full();
+                    console.log("chuoi moi: ", lesson3);
+
+                });
+
+
+                });
+
+
+            
+
+
+            
+
+
+            // Tạo mảng con mặc định ban đầu (lấy 46 phần tử)
+            let lesson3 = lesson33.slice(0, pt);
+
+            let a = lesson3.length;
+            console.log(a); // 5
+            let html = "";
+
+            function tao_html(){
+                a = lesson3.length;
+                html = "";
+
+                for (let i = lesson3.length - 1; i > 0; i--) {
+                    let j = Math.floor(Math.random() * (i + 1));
+                    [lesson3[i], lesson3[j]] = [lesson3[j], lesson3[i]];
+                }
+
+
+                for (let i = 1; i <= lesson3.length; i++) {
+                    html += `
+                        <div class="voca${i} voca">${lesson3[i-1].voca}</div>
+                        <div class="tv${i} tv">${lesson3[i-1].tv}</div>
+                    `;
+                }
+                document.getElementById("card").innerHTML = html;
+            }
+
+            tao_html();
+            full();
+            
+            function full(){
+
+                //sắp xếp lại các card item theo chiều ngang
+                const vocacard = document.querySelectorAll(".voca");
+                const tvcard   = document.querySelectorAll(".tv")
+
+                tvcard.forEach((el,index)=>{
+                    el.style.transform = `translateX(${index * 100}%)`;
+                })
+
+                vocacard.forEach((el, index) => {
+                    
+                    el.style.transform = `translateX(${index * 100}%)`;
+                    
+                });
+                
+                // lật flash card
+                const voca_card = [];
+                const tv_card = [];
+                
+                for (let i=1; i<(a+1); i++){
+                    voca_card[i] = document.querySelector(`.voca${i}`);
+                    tv_card[i] = document.querySelector(`.tv${i}`);
+
+                    voca_card[i].addEventListener("click", function(){
+                        tv_card[i].style.zIndex = "6";
+                    })
+                    tv_card[i].addEventListener("click", function(){
+                        tv_card[i].style.zIndex = "4";
+                    })
+                }
+
+                // function tự động lật card
+                function latcard(){
+                    for (let i=1; i<(a+1); i++){
+                        tv_card[i].style.zIndex = "4"; 
+                    }
+                }
+
+
+                // next 
+                let i_next = 0;
+                const next = document.querySelector(".next")
+                const back = document.querySelector(".back")
+
+                back.addEventListener("click", function(){
+                    i_next = i_next - 1;
+                    if (i_next < 0){
+                        i_next = (a-1);
+                    }
+                    document.querySelector(".card").style.transform = `translateX(${i_next*(-100)}%)`
+                    latcard();
+                })
+                next.addEventListener("click", function(){
+                    i_next = i_next + 1;
+                    if (i_next > (a-1)){
+                        i_next = 0;
+                    }
+                    document.querySelector(".card").style.transform = `translateX(${i_next*(-100)}%)`
+                    latcard();
+                })
+
+
+
+                // console.log(voca_card);
+                // console.log(tv_card);
+
+
+                //quay về home
+                const home = document.querySelector(".bt-home")
+
+                home.addEventListener("click", function(){
+                    window.location.href = "index.html";
+                })
+                // nút reload
+                document.querySelector(".bt-reload").addEventListener("click", function () {
+                    location.reload();
+                });
+
+
+
+            }
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        </script>
+    </body>
+</html>
