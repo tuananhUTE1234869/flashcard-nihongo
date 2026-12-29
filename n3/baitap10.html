@@ -21,6 +21,7 @@
         </div>
         <div class="home">
             <button class="bt-home">Home</button>
+            <button class="bt-origin">origin</button>
             <button class="bt-reload">Reload</button>
         </div>
 
@@ -244,14 +245,81 @@
                     dapan_d: "ばかり"
                 }
 
-
-
-
-
-
-
             ];
            
+
+
+            // chế độ mặc định theo format trong sách
+            const lesson_data = [...lesson3];
+            console.log(lesson_data);
+            const origin = document.querySelector(".bt-origin")
+            // Hàm tạo và render lại toàn bộ HTML vào #box
+            function renderBox(data = lesson_data) {
+                // 1. Xóa sạch nội dung cũ trên trang và reset biến html
+                
+                document.getElementById("box").innerHTML = "";
+                let html = "";
+
+                // 2. Tạo lại HTML mới theo logic của bạn
+                for (let i = 1; i <= data.length; i++) {
+                    // Giả sử bạn có mảng dapan lấy từ data[i-1] (hoặc hàm trộn đáp án của bạn ở đây)
+                    let dapan = [data[i-1].a, data[i-1].b, data[i-1].c, data[i-1].d];
+
+                    html += `
+                        <div class="box-cauhoi${i} box-cauhoi">
+                            <div class="cauhoi">
+                                ${data[i-1].cauhoi}
+                            </div>
+                            <div class="dapan">
+                                <div class="dapan-up huong">
+                                    <div class="a item">
+                                        ${dapan[0]}
+                                    </div>
+                                    <div class="b item">
+                                        ${dapan[1]}
+                                    </div>
+                                </div>
+                                <div class="dapan-down huong">
+                                    <div class="c item">
+                                        ${dapan[2]}
+                                    </div>
+                                    <div class="d item">
+                                        ${dapan[3]}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dapan-d">
+                                <div class="action${i} action"></div>
+                                <div class="action-dapan-d${i} action-dapan-d">${data[i-1].dapan_d}</div>
+                            </div>
+                        </div>
+                    `;
+                    // console.log("oke;");
+                }
+                // 3. Đổ HTML mới vào #box
+                document.getElementById("box").innerHTML = html
+                // sắp xếp thẻ lại theo trục X - không nó chồng
+                sort_box();
+                // tạo sự kiện "click" lại cho đáp án
+                xem_dapan(data.length);
+                
+
+
+                // 4. Nếu bạn có các sự kiện click chọn đáp án, gọi lại hàm gắn sự kiện ở đây
+                // attachClickEvents();
+            }
+
+            // Chạy mặc định khi mới mở trang
+            renderBox(lesson_data);
+
+            // Khi bấm button: xóa sạch cũ và chạy lại function của bạn
+            origin.addEventListener("click", function () {
+                renderBox(lesson_data); // Có thể truyền mảng mới hoặc logic khác của bạn vào đây
+            });
+
+
+
+
 
             let a = lesson3.length;
             console.log(a); // 5
@@ -312,13 +380,16 @@
 
 
 
-
             //sắp xếp lại các card item theo chiều ngang
-            const box_cauhoi = document.querySelectorAll(".box-cauhoi");
+            function sort_box(){
+                const box_cauhoi = document.querySelectorAll(".box-cauhoi");
 
-            box_cauhoi.forEach((el,index)=>{
-                el.style.transform = `translateX(${index * 100}%)`;
-            })
+                box_cauhoi.forEach((el,index)=>{
+                    el.style.transform = `translateX(${index * 100}%)`;
+                })
+            };
+            sort_box();
+
 
 
             // next 
@@ -343,16 +414,20 @@
                 reset_dapan_d();
             })
 
-            //check đáp án
+            //check đáp án đúng hay sai bằng div 
 
-            for (let i = 1; i <= a; i++){
-                document.querySelector(`.action${i}`).addEventListener("click", function(){
-                    document.querySelector(`.action${i}`).style.zIndex = "-1";
-                })
-                document.querySelector(`.action-dapan-d${i}`).addEventListener("click", function(){
-                    document.querySelector(`.action${i}`).style.zIndex = "4";
-                })
-            }
+
+            function xem_dapan(length = a){
+                for (let i = 1; i <= length; i++){
+                    document.querySelector(`.action${i}`).addEventListener("click", function(){
+                        document.querySelector(`.action${i}`).style.zIndex = "-1";
+                    })
+                    document.querySelector(`.action-dapan-d${i}`).addEventListener("click", function(){
+                        document.querySelector(`.action${i}`).style.zIndex = "4";
+                    })
+                }
+            };
+            xem_dapan(a);
 
                 
             
